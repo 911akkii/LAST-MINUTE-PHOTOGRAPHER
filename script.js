@@ -1,5 +1,5 @@
 // IMPORTANT: Add your business WhatsApp number below in international format, without + or spaces.
-const WHATSAPP_NUMBER = "91XXXXXXXXXX";
+const WHATSAPP_NUMBER = "+91 8881130010";
 
 const form = document.getElementById("bookingForm");
 const toast = document.getElementById("toast");
