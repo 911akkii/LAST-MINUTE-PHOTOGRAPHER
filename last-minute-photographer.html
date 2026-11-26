@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Last Minute Photographer — photography and event booking.">
+  <title>Last Minute Photographer | Capture Every Moment</title>
+  <style>
+    :root{--bg:#0b0b0d;--panel:#151519;--muted:#a5a5ad;--text:#f7f7f8;--accent:#d7a86e;--line:#29292f}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    button,input,select,textarea{font:inherit}
+    .container{width:min(1120px,92%);margin:auto}
+    header{position:sticky;top:0;z-index:10;background:#0b0b0deF;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+    nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{font-weight:900;letter-spacing:1.4px;font-size:1.02rem}.brand span{color:var(--accent)}
+    .navlinks{display:flex;gap:25px;color:#d0d0d5;font-size:.92rem}.navlinks a:hover{color:var(--accent)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border:1px solid var(--accent);background:var(--accent);color:#17120c;border-radius:4px;font-weight:800;cursor:pointer;transition:.2s}
+    .btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+    .btn.outline{background:transparent;color:var(--accent)}
+    .hero{min-height:650px;display:grid;align-items:center;background:linear-gradient(90deg,rgba(7,7,9,.94),rgba(7,7,9,.56)),url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2000&q=85') center/cover}
+    .hero-content{max-width:720px;padding:100px 0}
+    .eyebrow{color:var(--accent);font-weight:800;letter-spacing:3px;text-transform:uppercase;font-size:.78rem}
+    h1{font-size:clamp(2.8rem,7vw,5.8rem);line-height:1.02;margin:18px 0 22px;letter-spacing:-2px}
+    .hero p{max-width:570px;color:#d0d0d5;font-size:1.1rem;margin-bottom:30px}
+    .actions{display:flex;gap:13px;flex-wrap:wrap}
+    section{padding:88px 0}.section-head{max-width:650px;margin-bottom:38px}
+    h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1.12;margin:10px 0 14px}
+    .section-head p,.muted{color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .service,.step,.about-card{background:var(--panel);border:1px solid var(--line);padding:26px;border-radius:7px}
+    .service .num{color:var(--accent);font-size:.8rem;font-weight:900;letter-spacing:2px}
+    .service h3{font-size:1.25rem;margin:12px 0 8px}.service p{color:var(--muted);font-size:.95rem}
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .gallery img{width:100%;height:260px;object-fit:cover;border-radius:5px;display:block;transition:.3s}
+    .gallery img:hover{transform:scale(1.015)}
+    .booking{background:#111114}
+    .booking-layout{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:start}
+    form{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:var(--panel);padding:25px;border:1px solid var(--line);border-radius:7px}
+    label{display:block;font-size:.85rem;color:#d5d5da;margin-bottom:6px}
+    .field.full{grid-column:1/-1}
+    input,select,textarea{width:100%;padding:12px;background:#0c0c0f;color:white;border:1px solid #36363d;border-radius:4px;outline:none}
+    input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+    textarea{min-height:95px;resize:vertical}
+    form button{grid-column:1/-1;width:100%;margin-top:5px}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .step h3{margin:8px 0}.step strong{color:var(--accent);font-size:1.4rem}
+    .about-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:35px;align-items:center}
+    .about-image{width:100%;height:390px;object-fit:cover;border-radius:6px}
+    .founders{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+    .founder{border-left:2px solid var(--accent);padding:10px 14px;background:var(--panel)}
+    .founder small{display:block;color:var(--muted)}
+    .cta{background:linear-gradient(100deg,#171310,#24201a);text-align:center;padding:65px 20px;border-top:1px solid #443626;border-bottom:1px solid #443626}
+    .cta p{color:#c6c0b9;margin:12px auto 22px;max-width:600px}
+    footer{padding:30px 0;color:var(--muted);font-size:.9rem}
+    .footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    @media(max-width:800px){.navlinks{display:none}.grid,.steps{grid-template-columns:1fr 1fr}.booking-layout,.about-layout{grid-template-columns:1fr}.hero{min-height:570px}}
+    @media(max-width:560px){section{padding:65px 0}.grid,.steps,.gallery{grid-template-columns:1fr}.gallery img{height:230px}form{grid-template-columns:1fr}.field.full,form button{grid-column:auto}.founders{grid-template-columns:1fr}.hero-content{padding:75px 0}nav{height:64px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a class="brand" href="#">LAST MINUTE <span>PHOTOGRAPHER</span></a>
+        <div class="navlinks">
+          <a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#about">About</a><a href="#booking">Book Now</a>
+        </div>
+        <a class="btn" href="#booking">Get a Quote</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div class="eyebrow">Your moments. Our lens.</div>
+          <h1>Every moment<br>deserves a story.</h1>
+          <p>From birthdays and celebrations to portraits and special events, we help you find photography coverage when the moment matters most.</p>
+          <div class="actions">
+            <a class="btn" href="#booking">Book a Photographer</a>
+            <a class="btn outline" href="#gallery">Explore Our Work</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">What we capture</div>
+          <h2>Photography for every occasion.</h2>
+          <p>Choose the occasion and tell us what you have in mind. We’ll help you plan the coverage that suits your event.</p>
+        </div>
+        <div class="grid">
+          <article class="service"><div class="num">01 / CELEBRATIONS</div><h3>Birthday Photography</h3><p>Real smiles, candid moments and all the little details that make your celebration special.</p></article>
+          <article class="service"><div class="num">02 / WEDDINGS</div><h3>Wedding & Engagement</h3><p>Thoughtful coverage of meaningful moments, from pre-wedding shoots to the big day.</p></article>
+          <article class="service"><div class="num">03 / PEOPLE</div><h3>Portraits & Personal</h3><p>Creative portraits, couple sessions, portfolios and personal photography sessions.</p></article>
+          <article class="service"><div class="num">04 / EVENTS</div><h3>Events & Parties</h3><p>Professional coverage for family gatherings, private parties and community events.</p></article>
+          <article class="service"><div class="num">05 / BUSINESS</div><h3>Brand & Products</h3><p>Clean, engaging visuals for products, small businesses, creators and campaigns.</p></article>
+          <article class="service"><div class="num">06 / CUSTOM</div><h3>Custom Shoot</h3><p>Have a different idea? Share your requirements and we’ll discuss a custom shoot.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">Selected moments</div><h2>A glimpse through our lens.</h2><p>These are sample photographs. Replace them with your own portfolio images before publishing.</p></div>
+        <div class="gallery">
+          <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80" alt="Wedding celebration">
+          <img src="https://images.unsplash.com/photo-1530103862676-de8c9de_bad1?auto=format&fit=crop&w=900&q=80" alt="Celebration decorations">
+          <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=80" alt="Wedding couple">
+          <img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=900&q=80" alt="Wedding details">
+          <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=80" alt="Live event">
+          <img src="https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=900&q=80" alt="Portrait photography">
+        </div>
+      </div>
+    </section>
+
+    <section class="booking" id="booking">
+      <div class="container booking-layout">
+        <div>
+          <div class="eyebrow">Let's make it memorable</div>
+          <h2>Tell us about your event.</h2>
+          <p class="muted">Share a few details and send your enquiry directly to our WhatsApp. We’ll get back to you to discuss availability and pricing.</p>
+          <p class="muted" style="margin-top:22px">No payment is collected on this demo website. Your booking is confirmed only after direct discussion with the team.</p>
+        </div>
+        <form id="bookingForm">
+          <div class="field"><label for="name">Your name *</label><input id="name" name="name" required placeholder="Enter your name"></div>
+          <div class="field"><label for="phone">Phone number *</label><input id="phone" name="phone" required type="tel" placeholder="Your contact number"></div>
+          <div class="field"><label for="event">Event type *</label><select id="event" name="event" required><option value="">Select event</option><option>Birthday</option><option>Wedding</option><option>Engagement</option><option>Portrait</option><option>Corporate event</option><option>Other</option></select></div>
+          <div class="field"><label for="date">Event date</label><input id="date" name="date" type="date"></div>
+          <div class="field"><label for="city">City / Location *</label><input id="city" name="city" required placeholder="Where is the event?"></div>
+          <div class="field"><label for="budget">Approx. budget</label><select id="budget" name="budget"><option value="">Select budget</option><option>Below ₹5,000</option><option>₹5,000 – ₹10,000</option><option>₹10,000 – ₹25,000</option><option>₹25,000+</option><option>Let's discuss</option></select></div>
+          <div class="field full"><label for="message">Additional details</label><textarea id="message" name="message" placeholder="Tell us about your requirements..."></textarea></div>
+          <button class="btn" type="submit">Send Enquiry on WhatsApp</button>
+        </form>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">Simple process</div><h2>From enquiry to unforgettable memories.</h2></div>
+        <div class="steps">
+          <article class="step"><strong>01</strong><h3>Share your details</h3><p class="muted">Tell us the event, date, location and the kind of photography you need.</p></article>
+          <article class="step"><strong>02</strong><h3>Discuss the plan</h3><p class="muted">We’ll connect with you to discuss availability, coverage and pricing.</p></article>
+          <article class="step"><strong>03</strong><h3>Capture the moments</h3><p class="muted">Once confirmed, our team will coordinate the shoot with you.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about-layout">
+        <div>
+          <img class="about-image" src="https://images.unsplash.com/photo-1452587925148-ce544e77e70d?auto=format&fit=crop&w=1200&q=80" onerror="this.src='https://images.unsplash.com/photo-1452587925148-ce544e77e70d?auto=format&fit=crop&w=1200&q=80'" alt="Photographer working with a camera">
+        </div>
+        <div>
+          <div class="eyebrow">Behind the name</div>
+          <h2>We believe every moment has a story.</h2>
+          <p class="muted">LAST MINUTE PHOTOGRAPHER is built around making photography enquiries simple and helping people connect with photography services for their important occasions.</p>
+          <div class="founders">
+            <div class="founder"><small>FOUNDER</small><strong>ANSH SINGH</strong></div>
+            <div class="founder"><small>CO-FOUNDER</small><strong>THE AKKI MAURYA</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="cta">
+      <div class="eyebrow">Have a date in mind?</div>
+      <h2>Let's capture something unforgettable.</h2>
+      <p>Send your event details and start planning your photography experience.</p>
+      <a class="btn" href="#booking">Start Your Booking</a>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>LAST MINUTE PHOTOGRAPHER</strong><br><span>© <span id="year"></span> All rights reserved.</span></div>
+      <div>Founder: Ansh Singh · Co-founder: The Akki Maurya</div>
+    </div>
+  </footer>
+
+  <script>
+    // IMPORTANT: Replace this with your WhatsApp number, including country code.
+    // Example for India: const WHATSAPP_NUMBER = "919876543210";
+    const WHATSAPP_NUMBER = "91XXXXXXXXXX";
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    document.getElementById("bookingForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const form = new FormData(this);
+      const message = [
+        "Hello LAST MINUTE PHOTOGRAPHER! I'd like to enquire about a photography booking.",
+        "",
+        "Name: " + (form.get("name") || ""),
+        "Phone: " + (form.get("phone") || ""),
+        "Event: " + (form.get("event") || ""),
+        "Date: " + (form.get("date") || "Not specified"),
+        "City / Location: " + (form.get("city") || ""),
+        "Budget: " + (form.get("budget") || "Not specified"),
+        "Details: " + (form.get("message") || "None")
+      ].join("\n");
+
+      if (WHATSAPP_NUMBER.includes("X")) {
+        alert("Please set your WhatsApp number in the code first. Find WHATSAPP_NUMBER and replace 91XXXXXXXXXX with your number.");
+        return;
+      }
+      window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message), "_blank");
+    });
+  </script>
+</body>
+</html>
